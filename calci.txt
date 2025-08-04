@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colorful Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5e9f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #d3a6d3;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      background: #fff;
+      text-align: right;
+      font-size: 24px;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s ease-in-out;
+    }
+
+    /* Colors inspired by the image */
+    .yellow { background: #fdd76e; }
+    .peach { background: #f5a46c; }
+    .green { background: #b2e672; }
+    .blue { background: #a3d8f4; }
+    .purple { background: #bfa2db; }
+    .orange { background: #f86f51; }
+    .pink { background: #fdb8c0; }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .wide {
+      grid-column: span 2;
+      border-radius: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button class="purple" onclick="clearEntry()">CE</button>
+    <button class="orange" onclick="clearAll()">AC</button>
+    <button class="pink" onclick="append('%')">%</button>
+    <button class="yellow" onclick="append('/')">÷</button>
+
+    <button class="peach" onclick="append('7')">7</button>
+    <button class="peach" onclick="append('8')">8</button>
+    <button class="peach" onclick="append('9')">9</button>
+    <button class="yellow" onclick="append('*')">×</button>
+
+    <button class="green" onclick="append('4')">4</button>
+    <button class="green" onclick="append('5')">5</button>
+    <button class="green" onclick="append('6')">6</button>
+    <button class="yellow" onclick="append('-')">−</button>
+
+    <button class="blue" onclick="append('1')">1</button>
+    <button class="blue" onclick="append('2')">2</button>
+    <button class="blue" onclick="append('3')">3</button>
+    <button class="yellow" onclick="append('+')">+</button>
+
+    <button class="blue" onclick="append('00')">00</button>
+    <button class="blue" onclick="append('0')">0</button>
+    <button class="blue" onclick="append('.')">.</button>
+    <button class="purple" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+
+  function append(value) {
+    if (display.innerText === '0' && value !== '.') {
+      display.innerText = value;
+    } else {
+      display.innerText += value;
+    }
+  }
+
+  function clearEntry() {
+    display.innerText = display.innerText.slice(0, -1) || '0';
+  }
+
+  function clearAll() {
+    display.innerText = '0';
+  }
+
+  function calculate() {
+    try {
+      display.innerText = eval(display.innerText.replace(/%/g, '/100'));
+    } catch {
+      display.innerText = 'Error';
+    }
+  }
+</script>
+
+</body>
+</html>
